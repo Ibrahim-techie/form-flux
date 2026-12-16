@@ -1,6 +1,7 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
+  "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -15,9 +16,8 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true
-    },
-    "db:generate": {},
-    "db:migrate": {}
+      "persistent": true,
+      "passThroughEnv": ["MONGODB_URI"]
+    }
   }
 }

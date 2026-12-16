@@ -9,3 +9,12 @@ export const getAuthenticationMethodOutputSchema = z.object({
 export type GetAuthenticationMethodOutputSchema = z.infer<
   typeof getAuthenticationMethodOutputSchema
 >;
+
+export const createUserwithEmailAndPasswordInputSchema = z.object({
+  fullName: z.string().min(1),
+  email: z.email(),
+  password: z.string().min(6),
+});
+export type CreateUserwithEmailAndPasswordInputSchema = z.infer<
+  typeof createUserwithEmailAndPasswordInputSchema
+>;
