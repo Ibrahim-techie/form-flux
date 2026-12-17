@@ -6,7 +6,9 @@ import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
-import { trpc } from "~/trpc/client";
+import { useSignUp } from "~/hooks/api/auth";
+
+
 
 type SignupFormValues = {
   name: string;
@@ -16,8 +18,7 @@ type SignupFormValues = {
 };
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
-  const { mutateAsync: createUserWithEmailandPassword } =
-    trpc.auth.authenticateWithEmailAndPassword.useMutation();
+  const { signupWithEmailAndPasswordAsync } = useSignUp();
   const {
     formState: { errors },
     getValues,
@@ -27,7 +28,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
 
   const onSubmit: SubmitHandler<SignupFormValues> = async (values) => {
     console.log(values);
-    const user =await createUserWithEmailandPassword({
+    const user = await signupWithEmailAndPasswordAsync({
       fullName: values.name,
       email: values.email,
       password: values.password,

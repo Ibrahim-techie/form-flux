@@ -18,3 +18,14 @@ export const createUserwithEmailAndPasswordInputSchema = z.object({
 export type CreateUserwithEmailAndPasswordInputSchema = z.infer<
   typeof createUserwithEmailAndPasswordInputSchema
 >;
+
+export const generateUserTokenPayload = z.object({
+  id: z.string().describe("The unique identifier of the user"),
+});
+export type GenerateUserTokenPayload = z.infer<typeof generateUserTokenPayload>;
+
+export const signinUserWithEmailAndPasswordInputSchema = z.object({
+  email: z.email().describe("The email address of the user"),
+  password: z.string().min(8).describe("The password of the user"),
+});
+export type SigninUserWithEmailAndPasswordInputSchema = z.infer<typeof signinUserWithEmailAndPasswordInputSchema>;
